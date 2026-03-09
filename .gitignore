@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+parsed.csv
+checkpoints/
+*.pt
+audit_alerts.log
+.audit_parser_checkpoint.pkl
+user_behavior_ENHANCED.jsonl

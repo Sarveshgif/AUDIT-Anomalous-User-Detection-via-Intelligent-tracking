@@ -1,0 +1,68 @@
+=================================================================
+  AUDIT Pipeline — Readiness Report
+  Generated: 2026-03-08 13:25:30
+=================================================================
+
+  DATA SUMMARY
+    Total events         : 1,527,173
+    Unique sessions      : 296
+    Unique actors        : 408
+    Null target_path     : 11,081 (0.7%)
+    Δt range (seconds)   : 0.000 – 42353.4
+
+  EVENT TYPE BREAKDOWN
+    ID  9  create       : 7,950
+    ID 10  open         : 1,448,721
+    ID 11  exec         : 6,119
+    ID 15  exit         : 11,078
+    ID 25  rename       : 53,302
+    ID 83  clone        : 2
+    ID 84  copyfile     : 1
+
+  SESSION SIZE DISTRIBUTION
+    Min events/session   : 1
+    Median events/session: 59
+    Max events/session   : 1119606
+    Sessions > 128 events: 94 (will be windowed)
+
+  TOP 10 ACTORS BY EVENT COUNT
+    mdworker_shared                     234,885 events  1 sessions
+    Notion                              121,077 events  1 sessions
+    BiomeAgent                          108,844 events  1 sessions
+    Browser Helper (Renderer)            68,153 events  1 sessions
+    deleted                              55,951 events  1 sessions
+    Code Helper (Plugin)                 51,536 events  1 sessions
+    cfprefsd                             43,363 events  1 sessions
+    DeveloperStorageExtension            40,124 events  1 sessions
+    Python                               39,278 events  1 sessions
+    WhatsApp                             36,855 events  1 sessions
+
+  ENCODING PIPELINE
+    event_type vocab size : 11
+    actor_name vocab size : 120
+    BPE vocab size        : 1000  ✓
+
+  SEQUENCE CONSTRUCTION
+    Total sequences       : 1204  ✓
+    Padded sequences      : 296  (<128 events — single window)
+    Windowed sequences    : 908  (>128 events — sliding window)
+    Avg real tokens/seq   : 111.6
+
+  CALIBRATOR
+    Seed RLS scores       : 500
+    Baseline μ            : 0.1843
+    Baseline σ            : 0.1580
+    Status                : ✓ fitted
+
+  TRAINING READINESS
+    Sequences             : ✓  (1204)
+    Actor diversity       : ✓  (408 actors)
+    BPE vocab             : ✓  (1000 tokens)
+    Calibrator seeded     : ✓
+
+  ✅  PIPELINE READY — proceed to training:
+      python3 audit_training.py \
+        --sequences audit_sequences.pkl \
+        --encoders  audit_encoders.pkl \
+        --epochs    10
+=================================================================
