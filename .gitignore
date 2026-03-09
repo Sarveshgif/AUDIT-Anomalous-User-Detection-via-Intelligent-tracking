@@ -7,3 +7,4 @@ checkpoints/
 audit_alerts.log
 .audit_parser_checkpoint.pkl
 user_behavior_ENHANCED.jsonl
+user_behavior_dataset.jsonl
